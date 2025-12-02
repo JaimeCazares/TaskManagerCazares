@@ -1,24 +1,14 @@
 package com.example.taskmanager
 
-import androidx.lifecycle.*
-import kotlinx.coroutines.launch
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 
-class TaskViewModel(private val dao: TaskDao) : ViewModel() {
+class TaskViewModelFactory(private val repository: TaskRepository) : ViewModelProvider.Factory {
 
-    val allTasks: LiveData<List<Task>> = liveData {
-        emit(dao.getAllTasks())
-    }
-
-    fun insert(task: Task) {
-        viewModelScope.launch {
-            dao.insert(task)
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        if (modelClass.isAssignableFrom(TaskViewModel::class.java)) {
+            return TaskViewModel(repository) as T
         }
-    }
-
-    fun delete(task: Task) {
-        viewModelScope.launch {
-            dao.delete(task)
-        }
+        throw IllegalArgumentException("Unknown ViewModel class")
     }
 }
-

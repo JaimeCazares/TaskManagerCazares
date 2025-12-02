@@ -1,5 +1,4 @@
 package com.example.taskmanager
-package com.example.taskmanager
 
 import android.os.Bundle
 import androidx.activity.viewModels
